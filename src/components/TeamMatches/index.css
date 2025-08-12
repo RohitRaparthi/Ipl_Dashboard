@@ -1,0 +1,43 @@
+.backgroundteam {
+  padding: 20px;
+  padding-top: 50px;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: #ffffff;
+  font-family: Bree Serif;
+}
+.teambanner {
+  flex-grow: 1;
+}
+.matchcards {
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+  padding-left: 0px;
+}
+.RCB {
+  background-image: linear-gradient(to top, #a4261d, #d91c1f);
+}
+.KKR {
+  background-image: linear-gradient(to bottom, #5755a7, #1e293b);
+}
+.KXP {
+  background-image: linear-gradient(to top, #a4261d, #d91c1f);
+}
+.CSK {
+  background-color: #f7db00;
+}
+.RR {
+  background-image: linear-gradient(to top, #da237b, #13418b);
+}
+.MI {
+  background-color: #13418b;
+}
+.SH {
+  background-image: linear-gradient(to top, #a4261d, #f26d22);
+}
+.DC {
+  background-image: linear-gradient(to top, #4f5db0, #0f172a);
+}

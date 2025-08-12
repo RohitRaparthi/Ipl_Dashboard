@@ -1,0 +1,42 @@
+.latestmatchbg {
+  background-color: #1e293b;
+  padding-top: 20px;
+  padding: 30px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.competingTeamLogo {
+  max-height: 250px;
+  max-width: 250px;
+  flex-grow: 2;
+  margin-right: 30px;
+}
+.img {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.venuedetails {
+  width: 30%;
+}
+.Inningsdetails {
+  text-align: right;
+}
+.toptext {
+  font-size: 15px;
+}
+.bottomtext {
+  font-size: 10px;
+}
+.competingTeam {
+  font-size: 25px;
+}
+.date {
+  font-size: 20px;
+}
+.venue {
+  font-size: 15px;
+}

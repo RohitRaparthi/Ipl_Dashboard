@@ -1,0 +1,22 @@
+.teamcard {
+  display: flex;
+  color: #ffffff;
+  align-items: center;
+  background-color: #ffffff33;
+  border: 1px #ffffff solid;
+  border-radius: 10px;
+  margin: 10px;
+  padding: 10px;
+}
+.li {
+  width: 47%;
+  flex-grow: 1;
+}
+.linkteamcard {
+  text-decoration: none;
+}
+.teamimg {
+  height: 100px;
+  width: 80px;
+  margin-right: 20px;
+}
