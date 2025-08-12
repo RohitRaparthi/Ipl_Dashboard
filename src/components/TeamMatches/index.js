@@ -1,4 +1,6 @@
 import {Component} from 'react'
+import {PieChart, Pie, Legend, Cell, ResponsiveContainer} from 'recharts'
+import {withRouter} from 'react-router-dom'
 import Loader from 'react-loader-spinner'
 import LatestMatch from '../LatestMatch'
 import MatchCard from '../MatchCard'
@@ -12,6 +14,7 @@ class TeamMatches extends Component {
     isLoader: true,
     latestMatchDetails: {},
     matchcard: [],
+    count: 0,
   }
 
   componentDidMount() {
@@ -61,27 +64,77 @@ class TeamMatches extends Component {
     })
   }
 
+  backclick = () => {
+    const {history} = this.props
+    history.push('/')
+  }
+
   render() {
-    const {banner, isLoader, backgroundcolor, latestMatchDetails, matchcard} =
-      this.state
+    const {
+      banner,
+      isLoader,
+      backgroundcolor,
+      latestMatchDetails,
+      matchcard,
+      count,
+    } = this.state
+    const wonCount = matchcard.filter(each => each.matchStatus === 'Won').length
+    const lost = matchcard.filter(each => each.matchStatus === 'Lost').length
+    const drawn = matchcard.filter(each => each.matchStatus === 'Drawn').length
+    const data = [
+      {count: wonCount, language: 'Won'},
+      {count: lost, language: 'Lost'},
+      {count: drawn, language: 'Drawn'},
+    ]
     const {match} = this.props
     const {params} = match
     const {id} = params
     return isLoader ? (
-      <div className={`backgroundteam ${id}`} testid="loader">
+      <div className={`backgroundteam ${id}`}>
         <Loader type="Oval" color="#ffffff" height={50} width={50} />
       </div>
     ) : (
       <div className={`backgroundteam ${backgroundcolor}`}>
+        <button type="button" className="backbtn" onClick={this.backclick}>
+          Back
+        </button>
         <img className="teambanner" alt="team banner" src={banner} />
         <h1>Latest Matches</h1>
         <LatestMatch
           key={latestMatchDetails.competingTeam}
           elements={latestMatchDetails}
         />
+        <ResponsiveContainer
+          width="100%"
+          className="backgroundteam"
+          height={300}
+        >
+          <PieChart>
+            <Pie
+              cx="50%"
+              cy="40%"
+              data={data}
+              startAngle={0}
+              endAngle={360}
+              innerRadius="40%"
+              outerRadius="70%"
+              dataKey="count"
+            >
+              <Cell name="Won" fill="#fecba6" />
+              <Cell name="Lost" fill="#b3d23f" />
+              <Cell name="Drawn" fill="#a44c9e" />
+            </Pie>
+            <Legend
+              iconType="circle"
+              layout="vertical"
+              verticalAlign="middle"
+              align="left"
+            />
+          </PieChart>
+        </ResponsiveContainer>
         <ul className="matchcards">
           {matchcard.map(each => (
-            <MatchCard key={each.competingTeam} elements={each} />
+            <MatchCard key={each.id} elements={each} />
           ))}
         </ul>
       </div>
@@ -89,4 +142,4 @@ class TeamMatches extends Component {
   }
 }
 
-export default TeamMatches
+export default withRouter(TeamMatches)
